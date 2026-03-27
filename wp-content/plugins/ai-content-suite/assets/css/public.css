@@ -1,0 +1,190 @@
+.aics-chatbot {
+	--aics-chatbot-primary: #1247d6;
+	--aics-chatbot-secondary: #0f8b8d;
+	--aics-chatbot-ink: #16253a;
+	--aics-chatbot-muted: #66758b;
+	--aics-chatbot-line: rgba(20, 34, 56, 0.1);
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 99999;
+	font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+}
+
+.aics-chatbot-toggle {
+	position: relative;
+	border: 0;
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--aics-chatbot-primary), var(--aics-chatbot-secondary));
+	color: #fff;
+	padding: 15px 20px;
+	font-weight: 800;
+	letter-spacing: 0.01em;
+	cursor: pointer;
+	box-shadow: 0 18px 38px rgba(18, 71, 214, 0.28);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aics-chatbot-toggle:hover,
+.aics-chatbot-toggle:focus {
+	transform: translateY(-2px);
+	box-shadow: 0 22px 42px rgba(18, 71, 214, 0.32);
+}
+
+.aics-chatbot-toggle::after {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	border-radius: inherit;
+	background: radial-gradient(circle, rgba(18, 71, 214, 0.16), transparent 70%);
+	z-index: -1;
+}
+
+.aics-chatbot-panel {
+	width: min(390px, calc(100vw - 24px));
+	margin-top: 14px;
+	background: rgba(255, 255, 255, 0.96);
+	border: 1px solid var(--aics-chatbot-line);
+	border-radius: 24px;
+	box-shadow: 0 26px 55px rgba(15, 23, 42, 0.2);
+	overflow: hidden;
+	backdrop-filter: blur(12px);
+	transform-origin: bottom right;
+	animation: aics-chatbot-fade-in 0.24s ease;
+}
+
+.aics-chatbot-header {
+	padding: 18px 20px;
+	background:
+		radial-gradient(circle at top right, rgba(255, 255, 255, 0.45), transparent 34%),
+		linear-gradient(135deg, #dbeafe, #eef6ff 44%, #e6fffb);
+	border-bottom: 1px solid rgba(18, 71, 214, 0.08);
+}
+
+.aics-chatbot-header strong {
+	display: block;
+	color: var(--aics-chatbot-ink);
+	font-size: 16px;
+}
+
+.aics-chatbot-messages {
+	padding: 18px;
+	max-height: 340px;
+	overflow-y: auto;
+	background:
+		linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+
+.aics-chatbot-message {
+	padding: 12px 14px;
+	border-radius: 18px;
+	margin-bottom: 12px;
+	line-height: 1.55;
+	font-size: 14px;
+	color: var(--aics-chatbot-ink);
+	word-break: break-word;
+	animation: aics-chatbot-message-in 0.22s ease;
+}
+
+.aics-chatbot-message-user {
+	background: linear-gradient(135deg, #dbeafe, #e7f0ff);
+	margin-left: 34px;
+	border-bottom-right-radius: 6px;
+}
+
+.aics-chatbot-message-bot {
+	background: #fff;
+	border: 1px solid #dbe4f0;
+	margin-right: 34px;
+	border-bottom-left-radius: 6px;
+	box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+}
+
+.aics-chatbot-form,
+.aics-chatbot-lead {
+	padding: 14px;
+	border-top: 1px solid #e7edf6;
+	background: rgba(255, 255, 255, 0.95);
+}
+
+.aics-chatbot-lead label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--aics-chatbot-ink);
+}
+
+.aics-chatbot-form input,
+.aics-chatbot-lead input {
+	width: 100%;
+	margin-bottom: 10px;
+	border: 1px solid rgba(18, 71, 214, 0.15);
+	border-radius: 14px;
+	padding: 12px 13px;
+	color: var(--aics-chatbot-ink);
+	background: #fff;
+}
+
+.aics-chatbot-form input:focus,
+.aics-chatbot-lead input:focus {
+	outline: none;
+	border-color: rgba(18, 71, 214, 0.4);
+	box-shadow: 0 0 0 3px rgba(18, 71, 214, 0.12);
+}
+
+.aics-chatbot-form button,
+.aics-chatbot-lead button {
+	width: 100%;
+	border: 0;
+	border-radius: 14px;
+	background: linear-gradient(135deg, var(--aics-chatbot-primary), var(--aics-chatbot-secondary));
+	color: #fff;
+	padding: 12px 14px;
+	font-weight: 800;
+	cursor: pointer;
+	box-shadow: 0 14px 28px rgba(18, 71, 214, 0.18);
+}
+
+@keyframes aics-chatbot-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@keyframes aics-chatbot-message-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 640px) {
+	.aics-chatbot {
+		right: 12px;
+		left: 12px;
+		bottom: 12px;
+	}
+
+	.aics-chatbot-toggle,
+	.aics-chatbot-panel {
+		width: 100%;
+	}
+
+	.aics-chatbot-message-user {
+		margin-left: 18px;
+	}
+
+	.aics-chatbot-message-bot {
+		margin-right: 18px;
+	}
+}

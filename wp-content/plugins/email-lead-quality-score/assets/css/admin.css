@@ -1,0 +1,95 @@
+.elqs-wrap {
+	max-width: 1200px;
+}
+
+.elqs-intro {
+	max-width: 860px;
+	font-size: 14px;
+}
+
+.elqs-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	margin: 24px 0;
+}
+
+.elqs-card,
+.elqs-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.elqs-card {
+	padding: 18px;
+}
+
+.elqs-card strong {
+	display: block;
+	margin-top: 8px;
+	font-size: 28px;
+	line-height: 1.2;
+}
+
+.elqs-label {
+	color: #50575e;
+	display: block;
+	font-size: 13px;
+}
+
+.elqs-panel {
+	margin: 20px 0;
+	padding: 20px;
+}
+
+.elqs-panel-header {
+	align-items: center;
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.elqs-panel-header h2 {
+	margin: 0 0 4px;
+}
+
+.elqs-manual-check {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.elqs-manual-check input[type="email"] {
+	min-width: 280px;
+}
+
+.elqs-manual-result {
+	margin-top: 16px;
+}
+
+.elqs-result-card {
+	background: #f6f7f7;
+	border-left: 4px solid #2271b1;
+	padding: 14px 16px;
+}
+
+.elqs-settings-form .elqs-panel h2 {
+	margin-top: 0;
+}
+
+.elqs-checkbox-inline {
+	display: inline-block;
+	margin: 0 18px 10px 0;
+}
+
+@media (max-width: 782px) {
+	.elqs-panel-header,
+	.elqs-manual-check {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}

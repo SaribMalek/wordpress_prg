@@ -1,0 +1,51 @@
+.elqs-live-feedback {
+	margin-top: 6px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.elqs-live-feedback.is-valid {
+	color: #0a7a2f;
+}
+
+.elqs-live-feedback.is-risky {
+	color: #9a6700;
+}
+
+.elqs-live-feedback.is-invalid {
+	color: #b42318;
+}
+
+.elqs-checker-widget {
+	border: 1px solid #d9d9d9;
+	border-radius: 12px;
+	padding: 18px;
+	max-width: 520px;
+	background: #fff;
+}
+
+.elqs-inline-form {
+	display: flex;
+	gap: 10px;
+	margin-top: 8px;
+}
+
+.elqs-inline-form input {
+	flex: 1;
+	min-width: 0;
+}
+
+.elqs-check-button {
+	background: #2271b1;
+	border: 0;
+	border-radius: 6px;
+	color: #fff;
+	cursor: pointer;
+	padding: 10px 16px;
+}
+
+@media (max-width: 640px) {
+	.elqs-inline-form {
+		flex-direction: column;
+	}
+}

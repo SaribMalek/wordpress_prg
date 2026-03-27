@@ -1,0 +1,705 @@
+/* ============================================================
+   Website Speed Optimizer — Admin Styles
+   ============================================================ */
+
+:root {
+	--wso-primary:      #6366f1;
+	--wso-primary-dark: #4f46e5;
+	--wso-success:      #22c55e;
+	--wso-danger:       #ef4444;
+	--wso-warn:         #f59e0b;
+	--wso-ink:          #1e293b;
+	--wso-muted:        #64748b;
+	--wso-border:       #e2e8f0;
+	--wso-surface:      #f8fafc;
+	--wso-card-shadow:  0 4px 24px rgba(30,41,59,.07);
+	--wso-radius:       18px;
+}
+
+/* ── Reset / wrapper ── */
+.wso-wrap {
+	margin: 20px 20px 40px 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: var(--wso-ink);
+	max-width: 1100px;
+}
+
+.wso-wrap *,
+.wso-wrap *::before,
+.wso-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* ── Header ── */
+.wso-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #818cf8 100%);
+	border-radius: var(--wso-radius);
+	padding: 28px 32px;
+	margin-bottom: 24px;
+	color: #fff;
+}
+
+.wso-header-brand {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+
+.wso-header-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	background: rgba(255,255,255,.18);
+	border-radius: 16px;
+	flex-shrink: 0;
+}
+
+.wso-header-icon .dashicons {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: #fff;
+}
+
+.wso-header h1 {
+	font-size: 1.6rem;
+	font-weight: 700;
+	margin: 0 0 4px;
+	color: #fff;
+}
+
+.wso-header p {
+	margin: 0;
+	opacity: .8;
+	font-size: .9rem;
+}
+
+.wso-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+
+.wso-save-msg {
+	font-size: .875rem;
+	font-weight: 600;
+	color: rgba(255,255,255,.9);
+}
+
+/* ── Overview ── */
+.wso-overview {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	margin-bottom: 24px;
+}
+
+/* Score Card */
+.wso-score-card {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	background: #fff;
+	border: 1px solid var(--wso-border);
+	border-radius: var(--wso-radius);
+	padding: 24px 28px;
+	box-shadow: var(--wso-card-shadow);
+	flex: 0 1 280px;
+}
+
+.wso-score-ring {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	background: conic-gradient(
+		var(--wso-primary) calc(var(--score) * 1%),
+		#e2e8f0 0
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: background .6s ease;
+}
+
+.wso-score-inner {
+	width: 76px;
+	height: 76px;
+	background: #fff;
+	border-radius: 50%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+.wso-score-num {
+	font-size: 1.7rem;
+	font-weight: 800;
+	color: var(--wso-primary);
+}
+
+.wso-score-label {
+	font-size: .7rem;
+	color: var(--wso-muted);
+}
+
+.wso-score-meta strong {
+	display: block;
+	font-size: 1rem;
+	margin-bottom: 4px;
+}
+
+.wso-score-meta p {
+	margin: 0;
+	font-size: .82rem;
+	color: var(--wso-muted);
+	max-width: 160px;
+	line-height: 1.5;
+}
+
+/* Stats Grid */
+.wso-stats-grid {
+	flex: 1 1 420px;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 14px;
+}
+
+.wso-stat {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	background: #fff;
+	border: 1px solid var(--wso-border);
+	border-radius: 14px;
+	padding: 16px 18px;
+	box-shadow: var(--wso-card-shadow);
+}
+
+.wso-stat-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	font-size: 22px !important;
+	width: 44px !important;
+	height: 44px !important;
+	flex-shrink: 0;
+}
+
+.wso-stat-icon--images { background: #ede9fe; color: var(--wso-primary); }
+.wso-stat-icon--cache  { background: #d1fae5; color: #16a34a; }
+.wso-stat-icon--size   { background: #fef3c7; color: #d97706; }
+.wso-stat-icon--webp   { background: #e0f2fe; color: #0284c7; }
+
+.wso-stat div strong {
+	display: block;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.wso-stat div span {
+	font-size: .78rem;
+	color: var(--wso-muted);
+}
+
+/* ── Tabs Nav ── */
+.wso-tabs-nav {
+	display: flex;
+	gap: 4px;
+	border-bottom: 2px solid var(--wso-border);
+	margin-bottom: 20px;
+	overflow-x: auto;
+}
+
+.wso-tab-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 18px;
+	border: none;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+	background: transparent;
+	color: var(--wso-muted);
+	font-size: .875rem;
+	font-weight: 600;
+	cursor: pointer;
+	border-radius: 10px 10px 0 0;
+	transition: color .2s, border-color .2s, background .2s;
+	white-space: nowrap;
+}
+
+.wso-tab-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.wso-tab-btn:hover {
+	color: var(--wso-primary);
+	background: rgba(99,102,241,.06);
+}
+
+.wso-tab-btn.is-active {
+	color: var(--wso-primary);
+	border-bottom-color: var(--wso-primary);
+	background: rgba(99,102,241,.06);
+}
+
+/* ── Tab Panels ── */
+.wso-tab-panel {
+	display: none;
+}
+
+.wso-tab-panel.is-active {
+	display: block;
+}
+
+/* ── Cards ── */
+.wso-card {
+	background: #fff;
+	border: 1px solid var(--wso-border);
+	border-radius: var(--wso-radius);
+	box-shadow: var(--wso-card-shadow);
+	margin-bottom: 20px;
+	overflow: hidden;
+}
+
+.wso-card-header {
+	padding: 20px 24px 0;
+}
+
+.wso-card-header h2 {
+	font-size: 1.05rem;
+	font-weight: 700;
+	margin: 0 0 4px;
+	color: var(--wso-ink);
+}
+
+.wso-card-header p {
+	font-size: .84rem;
+	color: var(--wso-muted);
+	margin: 0 0 16px;
+	line-height: 1.6;
+}
+
+.wso-card-body {
+	padding: 0 24px 20px;
+}
+
+/* ── Feature rows ── */
+.wso-feature-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px 0;
+	border-top: 1px solid var(--wso-border);
+}
+
+.wso-card-body .wso-feature-row:first-child {
+	border-top: 1px solid var(--wso-border);
+}
+
+.wso-feature-info {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wso-feature-info strong {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: .9rem;
+	font-weight: 600;
+	margin-bottom: 2px;
+}
+
+.wso-feature-info span {
+	display: block;
+	font-size: .8rem;
+	color: var(--wso-muted);
+	line-height: 1.5;
+}
+
+/* Sub-row (indented) */
+.wso-sub-row {
+	padding-left: 20px;
+	background: var(--wso-surface);
+	margin: 0 -24px;
+	padding-left: 44px;
+	padding-right: 24px;
+}
+
+/* ── Toggle switch ── */
+.wso-toggle {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 28px;
+	flex-shrink: 0;
+}
+
+.wso-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.wso-slider {
+	position: absolute;
+	inset: 0;
+	background: #cbd5e1;
+	border-radius: 28px;
+	cursor: pointer;
+	transition: background .25s;
+}
+
+.wso-slider::before {
+	content: '';
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform .25s;
+	box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+
+.wso-toggle input:checked + .wso-slider {
+	background: var(--wso-primary);
+}
+
+.wso-toggle input:checked + .wso-slider::before {
+	transform: translateX(22px);
+}
+
+.wso-toggle input:focus-visible + .wso-slider {
+	outline: 2px solid var(--wso-primary);
+	outline-offset: 2px;
+}
+
+.wso-toggle input:disabled + .wso-slider {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+/* ── Range slider ── */
+.wso-range-wrap {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.wso-range {
+	-webkit-appearance: none;
+	width: 160px;
+	height: 6px;
+	background: #e2e8f0;
+	border-radius: 99px;
+	outline: none;
+	cursor: pointer;
+}
+
+.wso-range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--wso-primary);
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(99,102,241,.4);
+}
+
+.wso-range::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--wso-primary);
+	border: none;
+	cursor: pointer;
+}
+
+.wso-range-output {
+	font-size: .9rem;
+	font-weight: 700;
+	color: var(--wso-primary);
+	min-width: 32px;
+	text-align: right;
+}
+
+/* ── Number input ── */
+.wso-number-input {
+	width: 72px;
+	height: 40px;
+	border: 1.5px solid var(--wso-border);
+	border-radius: 10px;
+	padding: 0 10px;
+	font-size: .9rem;
+	font-weight: 600;
+	color: var(--wso-ink);
+	text-align: center;
+	outline: none;
+	flex-shrink: 0;
+}
+
+.wso-number-input:focus {
+	border-color: var(--wso-primary);
+	box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* ── Select ── */
+.wso-select-wrap {
+	flex-shrink: 0;
+}
+
+.wso-select {
+	appearance: none;
+	-webkit-appearance: none;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236366f1' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+	border: 1.5px solid var(--wso-border);
+	border-radius: 10px;
+	padding: 0 36px 0 14px;
+	height: 40px;
+	font-size: .875rem;
+	font-weight: 600;
+	color: var(--wso-ink);
+	cursor: pointer;
+	min-width: 160px;
+}
+
+.wso-select:focus {
+	outline: none;
+	border-color: var(--wso-primary);
+	box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+}
+
+/* ── Buttons ── */
+.wso-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 12px;
+	font-size: .9rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background .2s, transform .1s, box-shadow .2s;
+	text-decoration: none;
+}
+
+.wso-btn:active { transform: scale(.97); }
+
+.wso-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.wso-btn-primary {
+	background: rgba(255,255,255,.2);
+	color: #fff;
+	backdrop-filter: blur(4px);
+	border: 1.5px solid rgba(255,255,255,.35);
+}
+
+.wso-btn-primary:hover {
+	background: rgba(255,255,255,.3);
+	color: #fff;
+}
+
+.wso-btn-secondary {
+	background: var(--wso-surface);
+	color: var(--wso-primary);
+	border: 1.5px solid var(--wso-border);
+}
+
+.wso-btn-secondary:hover {
+	background: #ede9fe;
+	border-color: var(--wso-primary);
+	color: var(--wso-primary-dark);
+}
+
+.wso-btn-danger {
+	background: #fff1f2;
+	color: var(--wso-danger);
+	border: 1.5px solid #fecdd3;
+}
+
+.wso-btn-danger:hover {
+	background: #fee2e2;
+	border-color: var(--wso-danger);
+}
+
+.wso-btn:disabled {
+	opacity: .45;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* ── Badge ── */
+.wso-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: .7rem;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.wso-badge-warn {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+/* ── Bulk optimize ── */
+.wso-bulk-bar-wrap {
+	margin-bottom: 16px;
+}
+
+.wso-bulk-bar {
+	height: 10px;
+	background: #e2e8f0;
+	border-radius: 99px;
+	overflow: hidden;
+	margin-bottom: 8px;
+}
+
+.wso-bulk-bar-fill {
+	height: 100%;
+	width: 0%;
+	background: linear-gradient(90deg, var(--wso-primary) 0%, #818cf8 100%);
+	border-radius: 99px;
+	transition: width .35s ease;
+}
+
+.wso-bulk-status {
+	font-size: .82rem;
+	color: var(--wso-muted);
+	margin: 0;
+}
+
+/* ── Cache stats ── */
+.wso-cache-stats {
+	display: flex;
+	gap: 32px;
+	margin-bottom: 20px;
+}
+
+.wso-cache-stat span {
+	display: block;
+	font-size: 2rem;
+	font-weight: 800;
+	color: var(--wso-primary);
+	line-height: 1.1;
+}
+
+.wso-cache-stat label {
+	font-size: .78rem;
+	color: var(--wso-muted);
+}
+
+.wso-inline-msg {
+	font-size: .84rem;
+	font-weight: 600;
+	color: var(--wso-success);
+	margin-left: 12px;
+}
+
+/* ── Info card ── */
+.wso-info-card {
+	border-color: #bfdbfe;
+	background: #eff6ff;
+}
+
+.wso-info-card .wso-card-body {
+	padding: 18px 24px;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.wso-info-card .dashicons {
+	color: #2563eb;
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.wso-info-card strong {
+	display: block;
+	font-size: .9rem;
+	color: #1d4ed8;
+	margin-bottom: 4px;
+}
+
+.wso-info-card p {
+	margin: 0;
+	font-size: .82rem;
+	color: #1e40af;
+	line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+	.wso-overview {
+		flex-direction: column;
+	}
+
+	.wso-score-card {
+		flex: 1 1 auto;
+	}
+
+	.wso-stats-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.wso-header {
+		padding: 20px;
+	}
+
+	.wso-header h1 {
+		font-size: 1.3rem;
+	}
+
+	.wso-card-header,
+	.wso-card-body {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.wso-stats-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.wso-feature-row {
+		flex-wrap: wrap;
+	}
+
+	.wso-range {
+		width: 120px;
+	}
+}
