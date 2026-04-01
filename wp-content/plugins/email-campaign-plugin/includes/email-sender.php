@@ -1106,57 +1106,25 @@ function eccm_build_email_body( $record, $message ) {
 	// Pixel is injected per-record in eccm_send_email_to_record so the correct ID is always used.
 	$pixel = '<!-- ECCM_PIXEL_PLACEHOLDER -->';
 
-	/**
-	 * 15 pre-designed professional palettes. Every key maps to a specific placeholder
-	 * colour already present in the default template HTML:
-	 *
-	 *   accent   → #2563eb  Used throughout the layout: header border, Hello heading, underline,
-	 *                        meeting/reviews/social labels, all buttons, footer links AND the
-	 *                        inline company brand text. One replacement re-skins the whole email.
-	 *   stats    → #0d9488  Inline "10+ years / 20+ countries" text highlights.
-	 *   team     → #e11d48  Inline "25+ skilled developers" text highlight.
-	 *   tech     → #4f46e5  Inline tech-stack text highlight.
-	 *   light_bg            Applied to the outer email background wrapper and the footer section.
-	 *   panel_bg            Applied to the main card/table and inner content panels.
-	 */
+	// Determine if we should randomize for this record.
 	$palettes = array(
-		// Blue — calm, trust
 		array( 'accent' => '#2563eb', 'stats' => '#0284c7', 'team' => '#7c3aed', 'tech' => '#0891b2', 'light_bg' => '#dbeafe', 'panel_bg' => '#bfdbfe' ),
-		// Teal — fresh, modern
 		array( 'accent' => '#0d9488', 'stats' => '#059669', 'team' => '#0284c7', 'tech' => '#7c3aed', 'light_bg' => '#ccfbf1', 'panel_bg' => '#99f6e4' ),
-		// Indigo — bold, innovative
 		array( 'accent' => '#4f46e5', 'stats' => '#7c3aed', 'team' => '#2563eb', 'tech' => '#0891b2', 'light_bg' => '#e0e7ff', 'panel_bg' => '#c7d2fe' ),
-		// Rose — energetic, creative
 		array( 'accent' => '#e11d48', 'stats' => '#be123c', 'team' => '#9f1239', 'tech' => '#4f46e5', 'light_bg' => '#ffe4e6', 'panel_bg' => '#fecdd3' ),
-		// Orange — warm, approachable
 		array( 'accent' => '#ea580c', 'stats' => '#d97706', 'team' => '#b45309', 'tech' => '#2563eb', 'light_bg' => '#ffedd5', 'panel_bg' => '#fed7aa' ),
-		// Purple — premium, imaginative
 		array( 'accent' => '#7c3aed', 'stats' => '#9333ea', 'team' => '#c026d3', 'tech' => '#0d9488', 'light_bg' => '#ede9fe', 'panel_bg' => '#ddd6fe' ),
-		// Emerald — growth, success
 		array( 'accent' => '#059669', 'stats' => '#0d9488', 'team' => '#0891b2', 'tech' => '#4f46e5', 'light_bg' => '#d1fae5', 'panel_bg' => '#a7f3d0' ),
-		// Fuchsia — vibrant, standout
 		array( 'accent' => '#c026d3', 'stats' => '#9333ea', 'team' => '#e11d48', 'tech' => '#0891b2', 'light_bg' => '#fae8ff', 'panel_bg' => '#f5d0fe' ),
-		// Sky — open, clear
 		array( 'accent' => '#0284c7', 'stats' => '#0891b2', 'team' => '#0d9488', 'tech' => '#7c3aed', 'light_bg' => '#dbeafe', 'panel_bg' => '#bae6fd' ),
-		// Amber — confident, warm
 		array( 'accent' => '#b45309', 'stats' => '#ea580c', 'team' => '#059669', 'tech' => '#2563eb', 'light_bg' => '#fef3c7', 'panel_bg' => '#fde68a' ),
-		// Deep Indigo — serious, enterprise
 		array( 'accent' => '#3730a3', 'stats' => '#4f46e5', 'team' => '#0d9488', 'tech' => '#c026d3', 'light_bg' => '#c7d2fe', 'panel_bg' => '#a5b4fc' ),
-		// Crimson — striking, urgent
 		array( 'accent' => '#dc2626', 'stats' => '#e11d48', 'team' => '#ea580c', 'tech' => '#4f46e5', 'light_bg' => '#fee2e2', 'panel_bg' => '#fecaca' ),
-		// Cyan — tech-forward, crisp
 		array( 'accent' => '#0891b2', 'stats' => '#0284c7', 'team' => '#059669', 'tech' => '#7c3aed', 'light_bg' => '#cffafe', 'panel_bg' => '#a5f3fc' ),
-		// Violet — elegant, sophisticated
 		array( 'accent' => '#9333ea', 'stats' => '#7c3aed', 'team' => '#c026d3', 'tech' => '#2563eb', 'light_bg' => '#f3e8ff', 'panel_bg' => '#e9d5ff' ),
-		// Green — reliable, grounded
 		array( 'accent' => '#16a34a', 'stats' => '#059669', 'team' => '#2563eb', 'tech' => '#ea580c', 'light_bg' => '#dcfce7', 'panel_bg' => '#bbf7d0' ),
 	);
 
-	/**
-	 * 8 professional, email-client-safe font stacks.
-	 * No CSS single quotes — these work reliably across Gmail, Outlook, Apple Mail, and Yahoo.
-	 * Applied uniformly to all font-family declarations in the email for visual consistency.
-	 */
 	$font_stacks = array(
 		'Georgia, Times New Roman, serif',
 		'Trebuchet MS, Segoe UI, Arial, sans-serif',
@@ -1177,133 +1145,82 @@ function eccm_build_email_body( $record, $message ) {
 		$font_stack = $font_stacks[ array_rand( $font_stacks ) ];
 	}
 
-	// Token replacement is safe only when a record object is available.
-	// Batch pre-builds call this with null and rely on eccm_send_email_to_record
-	// to do per-record token replacement afterwards.
 	$body = is_object( $record ) ? eccm_replace_email_tokens( $message, $record ) : $message;
 
-	// -------------------------------------------------------------------------
-	// Colour replacements
-	// -------------------------------------------------------------------------
-	// #2563eb is the primary accent colour used throughout the layout (header border,
-	// Hello heading, underline, label badges, all buttons, footer links) AND in the
-	// inline company brand text. Replacing it once re-skins the entire email.
-	$body = str_replace( '#2563eb', $palette['accent'], $body );
+	// Extract existing base colors so we can accurately hit them globally.
+	$existing_accent = '#2563eb';
+	if ( preg_match( '/color:\s*(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+);[^"]*font-size:\s*26px/i', $body, $m ) ) {
+		$existing_accent = trim( $m[1] );
+	}
+	if ( strlen( $existing_accent ) >= 4 ) {
+		$body = str_ireplace( $existing_accent, $palette['accent'], $body );
+	}
+
 	$body = str_replace( '#0d9488', $palette['stats'],  $body );
 	$body = str_replace( '#e11d48', $palette['team'],   $body );
 	$body = str_replace( '#4f46e5', $palette['tech'],   $body );
 
-	// -------------------------------------------------------------------------
-	// Background replacements
-	// -------------------------------------------------------------------------
-	// Outer email wrapper — always WHITE. The page background around the card stays clean.
-	$body = preg_replace(
-		'/(style="[^"]*margin:\s*0;\s*padding:\s*0;\s*background:\s*)([^;"]+)(;)/i',
-		'${1}#ffffff${3}',
-		$body,
-		1
-	);
+	// Target the specific structural anchor points using callback functions, rather than 
+	// fragile regexes that fail if TinyMCE alphabetizes 'style' or 'width' attributes.
 
-	// Main 640px card table — set to palette panel_bg (this is the coloured card).
-	$body = preg_replace(
-		'/(<table[^>]*style="[^"]*max-width:\s*640px;[^"]*background:\s*)([^;"]+)(;[^"]*"[^>]*width="640"[^>]*>)/i',
-		'${1}' . $palette['panel_bg'] . '${3}',
-		$body,
-		1
-	);
+	// Main 640px card table — set to panel_bg
+	// We run this across all tables but only modify the one containing 640px sizing.
+	$body = preg_replace_callback( '/(<table[^>]*>)/i', function($m) use ($palette) {
+		if ( stripos($m[0], 'max-width: 640px') !== false || stripos($m[0], 'max-width:640px') !== false || stripos($m[0], 'width="640"') !== false ) {
+			return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['panel_bg'] . '${3}', $m[0] );
+		}
+		// If the user wants the "old design", we ensure the OUTER wrapper (100% width) is white.
+		if ( stripos($m[0], 'width="100%"') !== false ) {
+			return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}#ffffff${3}', $m[0] );
+		}
+		return $m[0];
+	}, $body );
 
-	// Logo/header <td> — match the card color (panel_bg).
-	$body = preg_replace(
-		'/(<td[^>]*style="[^"]*padding:\s*18px\s*24px;[^"]*border-bottom:\s*2px\s*solid\s*)([^;"]+)(;[^"]*background:\s*)([^;"]+)(;[^"]*">)/i',
-		'${1}' . $palette['accent'] . '${3}' . $palette['panel_bg'] . '${5}',
-		$body,
-		1
-	);
+	// Logo/header <td>
+	$body = preg_replace_callback( '/(<td[^>]*padding:\s*18px\s*24px[^>]*>)/i', function($m) use ($palette) {
+		$html = preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['panel_bg'] . '${3}', $m[0] );
+		return preg_replace( '/(border-bottom:\s*2px\s*solid\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)/i', '${1}' . $palette['accent'], $html );
+	}, $body, 1 );
 
-	// Main content area <td> (padding:24px;background:...) — match the card color (panel_bg).
-	$body = preg_replace(
-		'/(<td[^>]*style="padding:24px;background:)([^;"]+)(;")/i',
-		'${1}' . $palette['panel_bg'] . '${3}',
-		$body,
-		1
-	);
+	// Main content area <td>
+	$body = preg_replace_callback( '/(<td[^>]*padding:\s*24px(?:;|")[^>]*>)/i', function($m) use ($palette) {
+		return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['panel_bg'] . '${3}', $m[0] );
+	}, $body, 1 );
 
-	// Inner text content boxes (border-radius:12px) — always WHITE so text is readable on coloured card.
-	$body = preg_replace(
-		'/(style="[^"]*border-radius:\s*12px;[^"]*background:\s*)([^;"]+)(;)/i',
-		'${1}#ffffff${3}',
-		$body
-	);
+	// Inner text content boxes (border-radius:12px) — keep WHITE
+	$body = preg_replace_callback( '/(<[^>]*border-radius:\s*12px[^>]*>)/i', function($m) {
+		return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}#ffffff${3}', $m[0] );
+	}, $body );
 
-	// Logo strip tables (GoodFirms/Upwork/Clutch, Facebook/Instagram/LinkedIn) — WHITE background.
-	$body = preg_replace(
-		'/(<table[^>]*style="[^"]*border:1px solid #d8deea;[^"]*background:)([^;"]+)(;)/i',
-		'${1}#ffffff${3}',
-		$body
-	);
+	// Logo strip tables — keep WHITE
+	$body = preg_replace_callback( '/(<table[^>]*border:\s*1px\s+solid\s+#d8deea[^>]*>)/i', function($m) {
+		return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}#ffffff${3}', $m[0] );
+	}, $body );
 
-	// Footer section (margin:0 -24px) — match the card color (panel_bg).
-	$body = preg_replace(
-		'/(style="[^"]*margin:\s*0\s*-24px;[^"]*background:\s*)([^;"]+)(;)/i',
-		'${1}' . $palette['panel_bg'] . '${3}',
-		$body
-	);
+	// Footer section
+	$body = preg_replace_callback( '/(<div[^>]*margin:\s*0(?:px)?\s*-24px[^>]*>)/i', function($m) use ($palette) {
+		return preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['panel_bg'] . '${3}', $m[0] );
+	}, $body, 1 );
 
-	$body = preg_replace(
-		'/(font-size:\s*26px;[^"]*color:)([^;"]+)(;)/i',
-		'${1}' . $palette['accent'] . '${3}',
-		$body,
-		1
-	);
+	// Text Colors
+	$body = preg_replace( '/(font-size:\s*26px;[^"]*color:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['accent'] . '${3}', $body, 1 );
 
-	$body = preg_replace(
-		'/(background-color:)([^;"]+)(;border-radius:\s*2px)/i',
-		'${1}' . $palette['accent'] . '${3}',
-		$body,
-		1
-	);
+	$body = preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;[^"]*border-radius:\s*2px)/i', '${1}' . $palette['accent'] . '${3}', $body, 1 );
 
-	$body = preg_replace(
-		'/(display:inline-block;padding:10px 24px;border-radius:999px;background:)([^;"]+)(;color:#ffffff;font-size:16px;font-weight:700;font-family:[^;"]+;)/i',
-		'${1}' . $palette['accent'] . '${3}',
-		$body
-	);
+	// Buttons (Stay Connected / CTA / Footer Outline / Unsubscribe)
+	$body = preg_replace_callback( '/(<[^>]*border-radius:\s*999px[^>]*>|<[^>]*border-radius:\s*10px[^>]*>|<a[^>]*display:\s*block;\s*text-align:\s*center;\s*padding:\s*14px\s+20px[^>]*>)/i', function($m) use ($palette) {
+		$html = $m[0];
+		if ( stripos($html, 'color:#ffffff') !== false || stripos($html, 'color: #ffffff') !== false || stripos($html, 'color: white') !== false ) {
+			// Solid buttons
+			$html = preg_replace( '/(background(?:-color)?:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['accent'] . '${3}', $html );
+		} else {
+			// Outline or link buttons
+			$html = preg_replace( '/(border:\s*\d+px\s+solid\s+)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)/i', '${1}' . $palette['accent'], $html );
+			$html = preg_replace( '/(color:\s*)(#[0-9a-fA-F]{3,6}|rgba?\([^)]+\)|[a-zA-Z]+)(;|\s*")/i', '${1}' . $palette['accent'] . '${3}', $html );
+		}
+		return $html;
+	}, $body );
 
-	$body = preg_replace(
-		'/(display:inline-block;padding:12px 26px;border-radius:999px;background:)([^;"]+)(;color:#ffffff;font-size:16px;font-weight:700;line-height:1.5;font-family:[^;"]+;)/i',
-		'${1}' . $palette['accent'] . '${3}',
-		$body
-	);
-
-	$body = preg_replace(
-		'/(border:2px solid )([^;"]+)(;background:)([^;"]+)(;color:)([^;"]+)(;text-decoration:none;font-weight:700;)/i',
-		'${1}' . $palette['accent'] . '${3}#ffffff${5}' . $palette['accent'] . '${7}',
-		$body
-	);
-
-	$body = preg_replace(
-		'/(border:1px solid )([^;"]+)(;border-radius:999px;background:)([^;"]+)(;color:)([^;"]+)(;text-decoration:none;font-size:12px;font-weight:700;)/i',
-		'${1}' . $palette['accent'] . '${3}#ffffff${5}' . $palette['accent'] . '${7}',
-		$body
-	);
-
-	$body = preg_replace(
-		'/(<td[^>]*border:2px solid )([^;"]+)(;border-radius:10px;background:)([^;"]+)(;")/i',
-		'${1}' . $palette['accent'] . '${3}#ffffff${5}',
-		$body
-	);
-
-	$body = preg_replace(
-		'/(<a[^>]*display:block;text-align:center;padding:14px 20px;color:)([^;"]+)(;text-decoration:none;font-size:14px;font-weight:700;)/i',
-		'${1}' . $palette['accent'] . '${3}',
-		$body
-	);
-
-	// -------------------------------------------------------------------------
-	// Font replacement
-	// -------------------------------------------------------------------------
-	// Replace ALL inline font-family declarations with the chosen professional stack.
-	// A single consistent typeface throughout is standard for professional outreach emails.
 	$body = preg_replace( '/font-family:[^;"<]+/', 'font-family:' . $font_stack, $body );
 
 	return $body . $pixel;

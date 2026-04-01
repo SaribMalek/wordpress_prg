@@ -833,57 +833,7 @@ function eccm_repair_corrupted_logo_section_markup( $message ) {
 }
 
 function eccm_upgrade_dynamic_background_markup( $message ) {
-	if ( ! is_string( $message ) || false === stripos( $message, 'Vivan Web Solution' ) ) {
-		return $message;
-	}
-
-	$panel_bg = '';
-
-	if ( preg_match( '/<p[^>]*style="[^"]*background:\s*([^;"]+);[^"]*font-size:\s*15px/i', $message, $panel_match ) ) {
-		$panel_bg = trim( $panel_match[1] );
-	}
-
-	if ( '' === $panel_bg || '#ffffff' === strtolower( $panel_bg ) || 'white' === strtolower( $panel_bg ) ) {
-		return $message;
-	}
-
-	$updated = $message;
-
-	$updated = preg_replace(
-		'/(<table[^>]*width="640"[^>]*style="[^"]*background:)\s*#ffffff([^"]*")/i',
-		'$1' . $panel_bg . '$2',
-		$updated,
-		1
-	);
-
-	$updated = preg_replace(
-		'/(<td[^>]*padding:\s*18px\s*24px;[^"]*background:)\s*#ffffff([^"]*")/i',
-		'$1' . $panel_bg . '$2',
-		$updated,
-		1
-	);
-
-	$updated = preg_replace(
-		'/(<td[^>]*padding:\s*24px;[^"]*background:)\s*#ffffff([^"]*")/i',
-		'$1' . $panel_bg . '$2',
-		$updated,
-		1
-	);
-
-	$updated = preg_replace(
-		'/(<table[^>]*border-radius:\s*16px;[^"]*background:)\s*#ffffff([^"]*table-layout:\s*fixed;[^"]*")/i',
-		'$1' . $panel_bg . '$2',
-		$updated
-	);
-
-	$updated = preg_replace(
-		'/(<div[^>]*margin:\s*0\s*-24px;[^"]*background:)\s*#ffffff([^"]*border-top:[^"]*")/i',
-		'$1' . $panel_bg . '$2',
-		$updated,
-		1
-	);
-
-	return $updated;
+	return $message;
 }
 
 function eccm_maybe_upgrade_templates() {
