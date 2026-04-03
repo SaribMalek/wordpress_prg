@@ -53,6 +53,12 @@ function eccm_get_email_logo_assets() {
 			'name' => 'linkedin.png',
 			'mime' => 'image/png',
 		),
+		'eccm-logo-whatsapp' => array(
+			'url'  => ECCM_PLUGIN_URL . 'assets/images/whatsapp.png',
+			'path' => ECCM_PLUGIN_DIR . 'assets/images/whatsapp.png',
+			'name' => 'whatsapp.png',
+			'mime' => 'image/png',
+		),
 	);
 }
 

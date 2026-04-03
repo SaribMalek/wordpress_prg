@@ -146,6 +146,7 @@ function eccm_handle_save_general_settings() {
 		'facebook_url',
 		'instagram_url',
 		'linkedin_url',
+		'whatsapp_url',
 		'portfolio_url',
 		'brochure_url',
 		'website_url',

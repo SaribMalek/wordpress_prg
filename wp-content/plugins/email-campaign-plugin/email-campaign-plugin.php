@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 define( 'ECCM_VERSION', '1.0.0' );
-define( 'ECCM_TEMPLATE_LAYOUT_VERSION', '1.7' );
+define( 'ECCM_TEMPLATE_LAYOUT_VERSION', '1.8' );
 define( 'ECCM_PLUGIN_FILE', __FILE__ );
 define( 'ECCM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ECCM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -200,6 +200,7 @@ function eccm_get_default_settings() {
 		'facebook_url'       => 'https://www.facebook.com/VivanWebSolution/',
 		'instagram_url'      => 'https://www.instagram.com/vivanweb/?hl=en',
 		'linkedin_url'       => 'https://www.linkedin.com/company/vivan-websolution-pvt-ltd/',
+		'whatsapp_url'       => 'https://web.whatsapp.com/send?phone=918469059516&text=Hello%20',
 		'portfolio_url'      => 'https://vivanwebsolution.com/portfolio/',
 		'brochure_url'       => 'https://vivanwebsolution.com/vivanwebsolution.pdf',
 		'website_url'        => 'https://vivanwebsolution.com/',
@@ -376,6 +377,7 @@ function eccm_get_vivan_email_template_html( $config ) {
 			'facebook_url'       => (string) $settings['facebook_url'],
 			'instagram_url'      => (string) $settings['instagram_url'],
 			'linkedin_url'       => (string) $settings['linkedin_url'],
+			'whatsapp_url'       => (string) $settings['whatsapp_url'],
 			'portfolio_url'      => (string) $settings['portfolio_url'],
 			'brochure_url'       => (string) $settings['brochure_url'],
 			'website_url'        => (string) $settings['website_url'],
@@ -390,6 +392,7 @@ function eccm_get_vivan_email_template_html( $config ) {
 	$facebook_logo  = esc_url( ECCM_PLUGIN_URL . 'assets/images/facebook.png' );
 	$instagram_logo = esc_url( ECCM_PLUGIN_URL . 'assets/images/instagram.png' );
 	$linkedin_logo  = esc_url( ECCM_PLUGIN_URL . 'assets/images/linkedin.png' );
+	$whatsapp_logo  = esc_url( ECCM_PLUGIN_URL . 'assets/images/whatsapp.png' );
 	$accent         = esc_attr( $config['accent'] );
 	$light_bg       = esc_attr( $config['light_bg'] );
 	$panel_bg       = esc_attr( $config['panel_bg'] );
@@ -406,6 +409,7 @@ function eccm_get_vivan_email_template_html( $config ) {
 	$facebook_url   = esc_url( $config['facebook_url'] );
 	$instagram_url  = esc_url( $config['instagram_url'] );
 	$linkedin_url   = esc_url( $config['linkedin_url'] );
+	$whatsapp_url   = esc_url( $config['whatsapp_url'] );
 	$portfolio_url  = esc_url( $config['portfolio_url'] );
 	$brochure_url   = esc_url( $config['brochure_url'] );
 	$website_url    = esc_url( $config['website_url'] );
@@ -453,9 +457,10 @@ return '
 						</div>
 						<table role="presentation" cellpadding="0" cellspacing="0" width="92%" align="center" style="margin:0 auto 34px;border:1px solid #d8deea;border-radius:16px;background:' . $panel_bg . ';table-layout:fixed;">
 							<tr>
-								<td width="33.33%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;height:64px;"><a href="' . $facebook_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:72px;margin:0 auto;"><img src="' . $facebook_logo . '" alt="Facebook" style="display:block;max-width:72px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
-								<td width="33.33%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;border-left:1px solid #e5ebf2;border-right:1px solid #e5ebf2;height:64px;"><a href="' . $instagram_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:92px;margin:0 auto;"><img src="' . $instagram_logo . '" alt="Instagram" style="display:block;max-width:92px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
-								<td width="33.33%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;height:64px;"><a href="' . $linkedin_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:84px;margin:0 auto;"><img src="' . $linkedin_logo . '" alt="LinkedIn" style="display:block;max-width:84px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
+								<td width="25%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;height:64px;"><a href="' . $facebook_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:72px;margin:0 auto;"><img src="' . $facebook_logo . '" alt="Facebook" style="display:block;max-width:72px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
+								<td width="25%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;border-left:1px solid #e5ebf2;height:64px;"><a href="' . $instagram_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:92px;margin:0 auto;"><img src="' . $instagram_logo . '" alt="Instagram" style="display:block;max-width:92px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
+								<td width="25%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;border-left:1px solid #e5ebf2;height:64px;"><a href="' . $linkedin_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:84px;margin:0 auto;"><img src="' . $linkedin_logo . '" alt="LinkedIn" style="display:block;max-width:84px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
+								<td width="25%" height="64" valign="middle" style="padding:12px 14px;text-align:center;vertical-align:middle;border-left:1px solid #e5ebf2;height:64px;"><a href="' . $whatsapp_url . '" style="display:block;line-height:0;vertical-align:middle;width:100%;max-width:64px;margin:0 auto;"><img src="' . $whatsapp_logo . '" alt="WhatsApp" style="display:block;max-width:64px;width:100%;height:auto;margin:0 auto;border:0;" /></a></td>
 							</tr>
 						</table>
 						<div style="margin:0 -24px;padding:26px 24px;background:' . $light_bg . ';border-top:1px solid #d8deea;text-align:center;">
@@ -756,7 +761,8 @@ function eccm_upgrade_legacy_logo_markup( $message ) {
 				false === stripos( $img_markup, 'clutch.png' ) &&
 				false === stripos( $img_markup, 'facebook.png' ) &&
 				false === stripos( $img_markup, 'instagram.png' ) &&
-				false === stripos( $img_markup, 'linkedin.png' )
+				false === stripos( $img_markup, 'linkedin.png' ) &&
+				false === stripos( $img_markup, 'whatsapp.png' )
 			) {
 				return $matches[0];
 			}

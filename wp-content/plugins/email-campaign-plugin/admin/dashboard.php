@@ -447,6 +447,14 @@ function eccm_render_settings_page() {
 
 				<div class="eccm-template-meta">
 					<div class="eccm-template-help">
+						<label for="eccm_whatsapp_url" class="form-label"><?php esc_html_e( 'WhatsApp URL', 'email-campaign-csv-manager' ); ?></label>
+						<input type="url" class="form-control" id="eccm_whatsapp_url" name="eccm_settings[whatsapp_url]" value="<?php echo esc_attr( $settings['whatsapp_url'] ); ?>" />
+					</div>
+					<div class="eccm-template-help"></div>
+				</div>
+
+				<div class="eccm-template-meta">
+					<div class="eccm-template-help">
 						<label for="eccm_portfolio_url" class="form-label"><?php esc_html_e( 'Portfolio URL', 'email-campaign-csv-manager' ); ?></label>
 						<input type="url" class="form-control" id="eccm_portfolio_url" name="eccm_settings[portfolio_url]" value="<?php echo esc_attr( $settings['portfolio_url'] ); ?>" />
 					</div>
